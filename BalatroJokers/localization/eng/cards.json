@@ -1,4 +1,8 @@
 {
   "BALATROJOKERS-STONE_WALL.description": "Whenever you draw this card, gain {Block:diff()} [gold]Block[/gold].",
-  "BALATROJOKERS-STONE_WALL.title": "Stone Wall"
+  "BALATROJOKERS-STONE_WALL.title": "Stone Wall",
+  "PLANET_CASCADE.description": "Play the top X{IfUpgraded:show:+{UpgradeAmount}} cards of your [gold]Draw Pile[/gold].",
+  "PLANET_MALAISE.description": "Enemy loses X{IfUpgraded:show:+{UpgradeAmount}} [gold]Strength[/gold]. Apply X{IfUpgraded:show:+{UpgradeAmount}} [gold]Weak[/gold].",
+  "PLANET_MULTI_CAST.description": "[gold]Evoke[/gold] your rightmost Orb {IfUpgraded:show:X+{UpgradeAmount}|X} times.",
+  "PLANET_TEMPEST.description": "[gold]Channel[/gold] {IfUpgraded:show:X+{UpgradeAmount}|X} [gold]Lightning[/gold]."
 }
