@@ -90,18 +90,36 @@ internal static class PlanetUpgradeTitlePatch
 [HarmonyPatch(typeof(CardModel), nameof(CardModel.FromSerializable))]
 internal static class PlanetUpgradeReplayPatch
 {
+    private static readonly MethodInfo UpgradeMethod =
+        AccessTools.Method(typeof(CardModel), nameof(CardModel.UpgradeInternal), [typeof(bool)])
+        ?? AccessTools.Method(typeof(CardModel), nameof(CardModel.UpgradeInternal), Type.EmptyTypes)
+        ?? throw new MissingMethodException(typeof(CardModel).FullName, nameof(CardModel.UpgradeInternal));
+
+    private static readonly Action<CardModel, bool> InvokeUpgrade = CreateUpgradeInvoker();
+
     [ThreadStatic]
     private static CardModel? _restoringCard;
 
     internal static CardModel? RestoringCard => _restoringCard;
 
-    private static void ReplayUpgrade(CardModel card)
+    private static Action<CardModel, bool> CreateUpgradeInvoker()
+    {
+        if (UpgradeMethod.GetParameters().Length == 1)
+            return UpgradeMethod.CreateDelegate<Action<CardModel, bool>>();
+
+        var upgradeWithoutSilent = UpgradeMethod.CreateDelegate<Action<CardModel>>();
+        return (card, _) => upgradeWithoutSilent(card);
+    }
+
+    private static void ReplayUpgradeWithoutSilent(CardModel card) => ReplayUpgrade(card, false);
+
+    private static void ReplayUpgrade(CardModel card, bool silent)
     {
         CardModel? previous = _restoringCard;
         _restoringCard = card;
         try
         {
-            card.UpgradeInternal();
+            InvokeUpgrade(card, silent);
         }
         finally
         {
@@ -112,8 +130,8 @@ internal static class PlanetUpgradeReplayPatch
     private static IEnumerable<CodeInstruction> Transpiler(
         IEnumerable<CodeInstruction> instructions, MethodBase original)
     {
-        var upgrade = AccessTools.Method(typeof(CardModel), nameof(CardModel.UpgradeInternal));
-        var replay = AccessTools.Method(typeof(PlanetUpgradeReplayPatch), nameof(ReplayUpgrade));
-        return PlanetUpgradePatch.ReplaceCall(instructions, upgrade, replay, original);
+        var replay = AccessTools.Method(typeof(PlanetUpgradeReplayPatch),
+            UpgradeMethod.GetParameters().Length == 1 ? nameof(ReplayUpgrade) : nameof(ReplayUpgradeWithoutSilent));
+        return PlanetUpgradePatch.ReplaceCall(instructions, UpgradeMethod, replay, original);
     }
 }
