@@ -63,7 +63,7 @@
   "BALATROJOKERS-INVISIBLE_JOKER.description": "After [blue]{RemainingCombats}[/blue] {RemainingCombats:plural:combat|combats}, duplicate a random relic.",
   "BALATROJOKERS-INVISIBLE_JOKER.flavor": "",
   "BALATROJOKERS-INVISIBLE_JOKER.title": "Invisible Joker",
-  "BALATROJOKERS-SUPERNOVA.description": "Upon pickup, [gold]Enchant[/gold] up to [blue]{Cards}[/blue] {Cards:plural:card|cards} that [gold]Exhausts[/gold] with [purple]Nova[/purple] [blue]{NovaAmount}[/blue].",
+  "BALATROJOKERS-SUPERNOVA.description": "Upon pickup, [gold]Enchant[/gold] up to [blue]{Cards}[/blue] {Cards:plural:card|cards} with [gold]Exhaust[/gold] with [purple]Nova[/purple] [blue]{NovaAmount}[/blue].",
   "BALATROJOKERS-SUPERNOVA.flavor": "",
   "BALATROJOKERS-SUPERNOVA.title": "Supernova",
   "BALATROJOKERS-JOKER_STENCIL.description": "Attacks deal [blue]{InitialPercentage}%[/blue] more damage. Deal [blue]{PercentageDecrease}%[/blue] less damage for every card in your [gold]Hand[/gold].",
