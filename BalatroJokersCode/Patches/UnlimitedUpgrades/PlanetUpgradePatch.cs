@@ -149,6 +149,8 @@ internal static class LocalizationPatch
         ModelDb.Card<MultiCast>(),
         ModelDb.Card<Tempest>(),
         ModelDb.Card<Knockdown>(),
+        ModelDb.Card<Loop>(),
+        ModelDb.Card<Quietus>(),
         ModelDb.Card<Spinner>(),
         ModelDb.Card<Darkness>(),
     ];

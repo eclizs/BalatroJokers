@@ -8,6 +8,7 @@
   "PLANET_MULTI_CAST.description": "[gold]Evoke[/gold] your rightmost Orb {IfUpgraded:show:X+{UpgradeAmount}|X} times.",
   "PLANET_SPINNER.description": "{IfUpgraded:show:[gold]Channel[/gold] {UpgradeAmount} [gold]Glass[/gold].\n|}At the start of your turn, [gold]Channel[/gold] 1 [gold]Glass[/gold].",
   "PLANET_TEMPEST.description": "[gold]Channel[/gold] {IfUpgraded:show:X+{UpgradeAmount}|X} [gold]Lightning[/gold].",
-  "PLANET_KNOCKDOWN.description": "Deal {Damage:diff()} damage.\nThe enemy takes {UpgradeAmount} times damage from other players this turn.",
-  "PLANET_LOOP.description": "At the start of your turn, trigger the passive ability of your rightmost Orb{IfUpgraded:show: {UpgradeAmount} times}."
+  "PLANET_KNOCKDOWN.description": "Deal {Damage:diff()} damage.\nThe enemy takes {KnockdownPower:diff()} times the normal damage from other players this turn.",
+  "PLANET_LOOP.description": "At the start of your turn, trigger the passive ability of your rightmost Orb {Loop:diff()} {Loop:plural:time|times}.",
+  "PLANET_QUIETUS.description": "This turn, your next [gold]Shot[/gold] deals {QuietusPower:diff()} times its normal damage."
 }
