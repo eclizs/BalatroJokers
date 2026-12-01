@@ -2,7 +2,10 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 
 namespace BalatroJokers.BalatroJokersCode.Patches;
@@ -133,5 +136,30 @@ internal static class PlanetUpgradeReplayPatch
         var replay = AccessTools.Method(typeof(PlanetUpgradeReplayPatch),
             UpgradeMethod.GetParameters().Length == 1 ? nameof(ReplayUpgrade) : nameof(ReplayUpgradeWithoutSilent));
         return PlanetUpgradePatch.ReplaceCall(instructions, UpgradeMethod, replay, original);
+    }
+}
+
+[HarmonyPatch(typeof(CardModel), nameof(CardModel.Description), MethodType.Getter)]
+internal static class LocalizationPatch
+{
+    static CardModel[] cards = 
+    [
+        ModelDb.Card<Cascade>(),
+        ModelDb.Card<Malaise>(),
+        ModelDb.Card<MultiCast>(),
+        ModelDb.Card<Tempest>(),
+        ModelDb.Card<Knockdown>(),
+        ModelDb.Card<Spinner>(),
+        ModelDb.Card<Darkness>(),
+    ];
+
+    static void Postfix(CardModel __instance, ref object __result)
+    {
+        if (!cards.Contains(__instance.CanonicalInstance)) return;
+        
+        DynamicVarSet dynamicVarSet = new DynamicVarSet([new DynamicVar("UpgradeAmount", __instance.CurrentUpgradeLevel)]);
+        __result = new LocString("cards", $"PLANET_{__instance.Id.Entry}.description");
+            
+        dynamicVarSet.AddTo((LocString)__result);
     }
 }

@@ -62,25 +62,3 @@ internal static class XCostUpgradePatch
         throw new InvalidOperationException($"Could not find the X-cost upgrade increment in {original.DeclaringType}.");
     }
 }
-
-[HarmonyPatch(typeof(CardModel), nameof(CardModel.Description), MethodType.Getter)]
-internal static class XCostLocalizationPatch
-{
-    static CardModel[] cards = 
-        [
-            ModelDb.Card<Cascade>(),
-            ModelDb.Card<Malaise>(),
-            ModelDb.Card<MultiCast>(),
-            ModelDb.Card<Tempest>()
-        ];
-
-    static void Postfix(CardModel __instance, ref object __result)
-    {
-        if (!cards.Contains(__instance.CanonicalInstance)) return;
-        
-        DynamicVarSet dynamicVarSet = new DynamicVarSet([new DynamicVar("UpgradeAmount", __instance.CurrentUpgradeLevel)]);
-        __result = new LocString("cards", $"PLANET_{__instance.Id.Entry}.description");
-            
-        dynamicVarSet.AddTo((LocString)__result);
-    }
-}
