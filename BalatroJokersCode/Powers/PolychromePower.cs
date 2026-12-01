@@ -17,23 +17,9 @@ public class PolychromePower() : BalatroJokersPower
     public override PowerStackType StackType =>
         PowerStackType.Single;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("CurrentMult", 1M)];
+    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
 
-    private Task ModifyPowerAmount()
-    {
-        var player = Owner.Player;
-        
-        if (player?.RunState.CurrentRoom is not CombatRoom room) return Task.CompletedTask;
-
-        var amount = player.Relics.Count(r => r.CanonicalInstance == ModelDb.Relic<PolychromeJimbo>());
-        
-        DynamicVars["CurrentMult"].BaseValue = (decimal)Math.Pow((double)1.25M, amount);
-        return Task.CompletedTask;
-    }
-
-    public override Task AfterPotionUsed(PotionModel potion, Creature? target) => ModifyPowerAmount();
-
-    public override Task AfterApplied(Creature? applier, CardModel? cardSource) => ModifyPowerAmount();
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Mult", 1.25M)];
 
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
@@ -44,6 +30,6 @@ public class PolychromePower() : BalatroJokersPower
         CardPlay? cardPlay)
     {
         return dealer != this.Owner && !this.Owner.Pets.Contains<Creature>(dealer) ||
-               !props.IsPoweredAttack() || cardSource == null ? 1M : DynamicVars["CurrentMult"].BaseValue;
+               !props.IsPoweredAttack() || cardSource == null ? 1M : DynamicVars["Mult"].BaseValue;
     }
 }

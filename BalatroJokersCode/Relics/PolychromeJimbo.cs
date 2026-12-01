@@ -20,13 +20,12 @@ public class PolychromeJimbo() : BalatroJokersRelic
     
     public override async Task AfterRoomEntered(AbstractRoom room)
     {
-        if (!(room is CombatRoom))
+        if (room is not CombatRoom)
             return;
         Flash();
-
-        if (Owner.HasPower<PolychromePower>()) return;
+        
         PolychromePower? polychromePower =
-            await PowerCmd.Apply<PolychromePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 1M, null, null);
+            await PowerCmd.Apply<PolychromePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 1M, Owner.Creature, null);
     }
 
     public override async Task AfterObtained()
@@ -34,8 +33,7 @@ public class PolychromeJimbo() : BalatroJokersRelic
         if (Owner.RunState.CurrentRoom is not CombatRoom) return;
         
         Flash();
-
-        if (Owner.HasPower<PolychromePower>()) return;
+        
         PolychromePower? polychromePower =
             await PowerCmd.Apply<PolychromePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 1M, null, null);
     }
