@@ -90,7 +90,7 @@ internal static class PlanetUpgradeTitlePatch
 [HarmonyPatch(typeof(CardModel), nameof(CardModel.FromSerializable))]
 internal static class PlanetUpgradeReplayPatch
 {
-    private static readonly MethodInfo UpgradeMethod =
+    internal static readonly MethodInfo UpgradeMethod =
         AccessTools.Method(typeof(CardModel), nameof(CardModel.UpgradeInternal), [typeof(bool)])
         ?? AccessTools.Method(typeof(CardModel), nameof(CardModel.UpgradeInternal), Type.EmptyTypes)
         ?? throw new MissingMethodException(typeof(CardModel).FullName, nameof(CardModel.UpgradeInternal));
@@ -113,7 +113,7 @@ internal static class PlanetUpgradeReplayPatch
 
     private static void ReplayUpgradeWithoutSilent(CardModel card) => ReplayUpgrade(card, false);
 
-    private static void ReplayUpgrade(CardModel card, bool silent)
+    internal static void ReplayUpgrade(CardModel card, bool silent)
     {
         CardModel? previous = _restoringCard;
         _restoringCard = card;
