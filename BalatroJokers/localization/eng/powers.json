@@ -24,6 +24,6 @@
   "BALATROJOKERS-STEEL_POWER.smartDescription": "Attacks deal [blue]{CurrentMult:percentMore()}%[/blue] more damage.",
   "BALATROJOKERS-STEEL_POWER.title": "Steel",
   "BALATROJOKERS-POLYCHROME_POWER.description": "Attacks deal additional damage",
-  "BALATROJOKERS-POLYCHROME_POWER.smartDescription": "Attacks deal [blue]{CurrentMult:percentMore()}%[/blue] more damage.",
+  "BALATROJOKERS-POLYCHROME_POWER.smartDescription": "Attacks deal [blue]{Mult:percentMore()}%[/blue] more damage.",
   "BALATROJOKERS-POLYCHROME_POWER.title": "Polychrome"
 }
