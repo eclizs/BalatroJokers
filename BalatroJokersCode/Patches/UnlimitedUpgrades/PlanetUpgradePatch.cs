@@ -16,13 +16,13 @@ internal static class PlanetUpgradePatch
     [ThreadStatic]
     private static CardModel? _planetUpgradeTarget;
 
-    internal static void UpgradeWithPlanet(CardModel card)
+    internal static void UpgradeWithPlanet(CardModel card, CardPreviewStyle style = CardPreviewStyle.GridLayout)
     {
         CardModel? previous = _planetUpgradeTarget;
         _planetUpgradeTarget = card;
         try
         {
-            CardCmd.Upgrade(card, CardPreviewStyle.GridLayout);
+            CardCmd.Upgrade(card, style);
         }
         finally
         {
@@ -157,7 +157,9 @@ internal static class LocalizationPatch
 
     static void Postfix(CardModel __instance, ref object __result)
     {
-        if (!cards.Contains(__instance.CanonicalInstance)) return;
+        bool showTransformLevel = __instance.CurrentUpgradeLevel > 1 &&
+            TransformUpgradePatch.Replacements.ContainsKey(__instance.GetType());
+        if (!showTransformLevel && !cards.Contains(__instance.CanonicalInstance)) return;
         
         DynamicVarSet dynamicVarSet = new DynamicVarSet([new DynamicVar("UpgradeAmount", __instance.CurrentUpgradeLevel)]);
         __result = new LocString("cards", $"PLANET_{__instance.Id.Entry}.description");

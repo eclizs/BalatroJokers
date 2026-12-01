@@ -2,6 +2,12 @@
   "BALATROJOKERS-STONE_WALL.description": "Whenever you draw this card, gain {Block:diff()} [gold]Block[/gold].",
   "BALATROJOKERS-STONE_WALL.title": "Stone Wall",
   
+  "PLANET_BEGONE.description": "Choose a card in your [gold]Hand[/gold] to [gold]Transform[/gold] into [gold]Minion Strike+{UpgradeAmount}[/gold].",
+  "PLANET_CHARGE.description": "Choose {Cards:diff()} {Cards:plural:card|cards} in your [gold]Draw Pile[/gold] to [gold]Transform[/gold] into\n[gold]Minion Dive {Cards:plural:Bomb|Bombs}+{UpgradeAmount}[/gold].",
+  "PLANET_COMPACT.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Transform[/gold] all Status cards in your [gold]Hand[/gold] into [gold]Fuel+{UpgradeAmount}[/gold].",
+  "PLANET_FLORESCENCE.description": "Choose a card in your [gold]Hand[/gold] to [gold]Transform[/gold] into [gold]The Shot+{UpgradeAmount}[/gold].",
+  "PLANET_GUARDS.description": "[gold]Transform[/gold] any number of cards in your [gold]Hand[/gold] into [gold]Minion Sacrifice+{UpgradeAmount}[/gold].",
+  "PLANET_PRIMAL_FORCE.description": "Transform all Attacks in your [gold]Hand[/gold] into [gold]Giant Rock+{UpgradeAmount}[/gold].",
   "PLANET_CASCADE.description": "Play the top X{IfUpgraded:show:+{UpgradeAmount}} cards of your [gold]Draw Pile[/gold].",
   "PLANET_DARKNESS.description": "[gold]Channel[/gold] 1 [gold]Dark[/gold].\nTrigger the passive ability of all [gold]Dark[/gold] Orbs [blue]{TriggerCount}[/blue] times.",
   "PLANET_MALAISE.description": "Enemy loses X{IfUpgraded:show:+{UpgradeAmount}} [gold]Strength[/gold]. Apply X{IfUpgraded:show:+{UpgradeAmount}} [gold]Weak[/gold].",
