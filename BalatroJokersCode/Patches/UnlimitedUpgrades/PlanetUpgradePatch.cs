@@ -157,9 +157,9 @@ internal static class LocalizationPatch
 
     static void Postfix(CardModel __instance, ref object __result)
     {
-        bool showTransformLevel = __instance.CurrentUpgradeLevel > 1 &&
-            TransformUpgradePatch.Replacements.ContainsKey(__instance.GetType());
-        if (!showTransformLevel && !cards.Contains(__instance.CanonicalInstance)) return;
+        bool showCreatedCardLevel = __instance.CurrentUpgradeLevel > 1 &&
+            CreatedCardUpgradePatch.Creators.Contains(__instance.GetType());
+        if (!showCreatedCardLevel && !cards.Contains(__instance.CanonicalInstance)) return;
         
         DynamicVarSet dynamicVarSet = new DynamicVarSet([new DynamicVar("UpgradeAmount", __instance.CurrentUpgradeLevel)]);
         __result = new LocString("cards", $"PLANET_{__instance.Id.Entry}.description");
