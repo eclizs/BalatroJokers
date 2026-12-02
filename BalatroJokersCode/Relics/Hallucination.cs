@@ -45,7 +45,7 @@ public class Hallucination() : BalatroJokersRelic, IChance, IPotionHandler
         if (this.RollChance(Owner, DynamicVars["Denominator"].IntValue))
         {
             Flash();
-            PotionProcureResult procure = await this.CreatePotion(Owner);
+            PotionProcureResult procure = await this.CreateTarot(Owner);
         }
     }
 }

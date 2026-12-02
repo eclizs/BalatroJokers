@@ -30,11 +30,19 @@ public static class TarotMethods
         return Task.CompletedTask;
     }
 
-    public static async Task<PotionProcureResult> CreatePotion(this IPotionHandler _, Player player)
+    public static async Task<PotionProcureResult> CreateTarot(this IPotionHandler _, Player player)
     {
         var tarots = ModelDb.PotionPool<BalatroJokersTarotPotionPool>().AllPotions.ToList();
         var randomTarot = player.RunState.Rng.CombatPotionGeneration.NextItem(tarots);
         PotionProcureResult procure = await PotionCmd.TryToProcure(randomTarot?.ToMutable(), player);
+        return procure;
+    }
+    
+    public static async Task<PotionProcureResult> CreatePlanet(this IPotionHandler _, Player player)
+    {
+        var planets = ModelDb.PotionPool<BalatroJokersPlanetPotionPool>().AllPotions.ToList();
+        var randomPlanet = player.RunState.Rng.CombatPotionGeneration.NextItem(planets);
+        PotionProcureResult procure = await PotionCmd.TryToProcure(randomPlanet?.ToMutable(), player);
         return procure;
     }
 }
