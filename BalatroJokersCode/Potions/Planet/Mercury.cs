@@ -13,7 +13,6 @@ public class Mercury() : BalatroJokersPlanetPotion
     protected override IEnumerable<CardModel>? GetCardsForUpgrade(Player? player)
     {
         if (player == null) return null;
-        IEnumerable<CardModel> cards;
         int i = 0;
         List<CardModel> cardsForUpgrade;
         do
@@ -23,6 +22,7 @@ public class Mercury() : BalatroJokersPlanetPotion
             List<CardRarity> cardRarities = [.. PileType.Deck.GetPile(player).Cards.Select(c => c.Rarity).Distinct()];
             List<CardType> cardTypes = [.. PileType.Deck.GetPile(player).Cards.Select(c => c.Type).Distinct()];
 
+            IEnumerable<CardModel> cards;
             if (chooseRarity)
             {
                 CardRarity rarity = player.RunState.Rng.Niche.NextItem(cardRarities);
