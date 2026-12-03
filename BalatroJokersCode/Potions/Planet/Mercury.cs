@@ -40,7 +40,7 @@ public class Mercury() : BalatroJokersPlanetPotion
             }
             i++;
             cardsForUpgrade = [.. cards];
-        } while (cardsForUpgrade.Count < 2 && i <= 10);
+        } while (cardsForUpgrade.Count < 2 && i <= 50);
 
         return cardsForUpgrade.Count != 2 ? null : cardsForUpgrade;
     }
