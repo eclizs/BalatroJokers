@@ -66,5 +66,7 @@
   "BALATROJOKERS-URANUS.description": "Permanently [gold]Upgrade[/gold] {Repeat:plural: a pair|[blue]{}[/blue] pairs} of random cards with the same type or rarity in your [gold]Deck[/gold].",
   "BALATROJOKERS-URANUS.title": "Uranus",
   "BALATROJOKERS-VENUS.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type or rarity in your [gold]Deck[/gold].",
-  "BALATROJOKERS-VENUS.title": "Venus"
+  "BALATROJOKERS-VENUS.title": "Venus",
+  "BALATROJOKERS-SATURN.description": "Permanently [gold]Upgrade[/gold] a random Attack, Skill, and Power in your [gold]Deck[/gold].",
+  "BALATROJOKERS-SATURN.title": "Saturn"
 }
