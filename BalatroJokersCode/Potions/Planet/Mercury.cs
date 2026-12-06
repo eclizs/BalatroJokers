@@ -13,35 +13,17 @@ public class Mercury() : BalatroJokersPlanetPotion
     protected override IEnumerable<CardModel>? GetCardsForUpgrade(Player? player)
     {
         if (player == null) return null;
-        int i = 0;
-        List<CardModel> cardsForUpgrade;
-        do
-        {
-            bool chooseRarity = Owner.PlayerRng.NonCombatGeneration.NextBool();
+        int count = DynamicVars.Cards.IntValue;
+        var groups = PileType.Deck.GetPile(player).Cards
+            .Where(card => card.MaxUpgradeLevel > 0)
+            .GroupBy(card => card.Type)
+            .Select(group => group.ToList())
+            .Where(group => group.Count >= count)
+            .ToList();
 
-            List<CardRarity> cardRarities = [.. PileType.Deck.GetPile(player).Cards.Select(c => c.Rarity).Distinct()];
-            List<CardType> cardTypes = [.. PileType.Deck.GetPile(player).Cards.Select(c => c.Type).Distinct()];
+        if (groups.Count == 0) return null;
 
-            IEnumerable<CardModel> cards;
-            if (chooseRarity)
-            {
-                CardRarity rarity = player.RunState.Rng.Niche.NextItem(cardRarities);
-                cards = PileType.Deck.GetPile(player).Cards.Where(c => c.Rarity == rarity && c.MaxUpgradeLevel > 0)
-                    .ToList()
-                    .StableShuffle(player.PlayerRng.NonCombatGeneration)
-                    .Take(DynamicVars.Cards.IntValue);
-            }
-            else
-            {
-                CardType type = player.RunState.Rng.Niche.NextItem(cardTypes);
-                cards = PileType.Deck.GetPile(player).Cards.Where(c => c.Type == type && c.MaxUpgradeLevel > 0).ToList()
-                    .StableShuffle(player.PlayerRng.NonCombatGeneration)
-                    .Take(DynamicVars.Cards.IntValue);
-            }
-            i++;
-            cardsForUpgrade = [.. cards];
-        } while (cardsForUpgrade.Count < 2 && i <= 50);
-
-        return cardsForUpgrade.Count != 2 ? null : cardsForUpgrade;
+        var cards = player.RunState.Rng.Niche.NextItem(groups);
+        return cards.StableShuffle(player.PlayerRng.NonCombatGeneration).Take(count).ToList();
     }
 }

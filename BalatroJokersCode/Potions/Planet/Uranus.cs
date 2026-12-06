@@ -25,7 +25,7 @@ public class Uranus() : BalatroJokersPlanetPotion
         {
             for (int j = i + 1; j < cards.Count; j++)
             {
-                if (cards[i].Rarity == cards[j].Rarity || cards[i].Type == cards[j].Type)
+                if (cards[i].Type == cards[j].Type)
                     pairs.Add((i, j));
             }
         }
