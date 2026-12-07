@@ -25,5 +25,8 @@
   "BALATROJOKERS-STEEL_POWER.title": "Steel",
   "BALATROJOKERS-POLYCHROME_POWER.description": "Attacks deal additional damage",
   "BALATROJOKERS-POLYCHROME_POWER.smartDescription": "Attacks deal [blue]{Mult:percentMore()}%[/blue] more damage.",
-  "BALATROJOKERS-POLYCHROME_POWER.title": "Polychrome"
+  "BALATROJOKERS-POLYCHROME_POWER.title": "Polychrome",
+  "BALATROJOKERS-CONSTELLATION_POWER.description": "Attacks deal additional damage.",
+  "BALATROJOKERS-CONSTELLATION_POWER.smartDescription": "Attacks deal [blue]{Amount}%[/blue] more damage.",
+  "BALATROJOKERS-CONSTELLATION_POWER.title": "Constellation"
 }

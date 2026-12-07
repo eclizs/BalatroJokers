@@ -89,5 +89,8 @@
   "BALATROJOKERS-HALLUCINATION.title": "Hallucination",
   "BALATROJOKERS-SATELLITE.description": "At the end of combat, earn [blue]{Gold}[/blue] [gold]Gold[/gold] for every unique [color=#96E3FC]Planet[/color] card used this run.",
   "BALATROJOKERS-SATELLITE.flavor": "",
-  "BALATROJOKERS-SATELLITE.title": "Satellite"
+  "BALATROJOKERS-SATELLITE.title": "Satellite",
+  "BALATROJOKERS-CONSTELLATION.description": "Deal [blue]{ConstellationPower}%[/blue] more damage. Whenever you use a [color=#96E3FC]Planet[/color] card, increase the damage by an additional [blue]{AdditionalPercentage}%[/blue].",
+  "BALATROJOKERS-CONSTELLATION.flavor": "",
+  "BALATROJOKERS-CONSTELLATION.title": "Constellation"
 }
