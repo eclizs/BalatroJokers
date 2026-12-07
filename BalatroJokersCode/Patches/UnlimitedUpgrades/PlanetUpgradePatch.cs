@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Reflection.Emit;
+using BalatroJokers.BalatroJokersCode.Patches.UnlimitedUpgrades;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization;
@@ -152,18 +153,18 @@ internal static class LocalizationPatch
         ModelDb.Card<Loop>(),
         ModelDb.Card<Quietus>(),
         ModelDb.Card<Spinner>(),
-        ModelDb.Card<Darkness>(),
     ];
 
-    static void Postfix(CardModel __instance, ref object __result)
+    static void Postfix(CardModel __instance, ref LocString __result)
     {
-        bool showCreatedCardLevel = __instance.CurrentUpgradeLevel > 1 &&
-            CreatedCardUpgradePatch.Creators.Contains(__instance.GetType());
-        if (!showCreatedCardLevel && !cards.Contains(__instance.CanonicalInstance)) return;
-        
-        DynamicVarSet dynamicVarSet = new DynamicVarSet([new DynamicVar("UpgradeAmount", __instance.CurrentUpgradeLevel)]);
+        bool showExtraLevels = __instance.CurrentUpgradeLevel > 1 &&
+            (__instance is Darkness || CreatedCardUpgradePatch.Creators.Contains(__instance.GetType()));
+        if (!showExtraLevels && !cards.Contains(__instance.CanonicalInstance)) return;
+
         __result = new LocString("cards", $"PLANET_{__instance.Id.Entry}.description");
-            
-        dynamicVarSet.AddTo((LocString)__result);
+        if (__instance is Darkness darkness)
+            __result.Add("TriggerCount", DarknessPatch.GetTriggerCount(darkness));
+        else
+            __result.Add(new DynamicVar("UpgradeAmount", __instance.CurrentUpgradeLevel));
     }
 }

@@ -2,8 +2,6 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 
@@ -49,19 +47,5 @@ internal static class DarknessPatch
         }
 
         throw new InvalidOperationException("Could not find the Darkness passive trigger count.");
-    }
-}
-
-[HarmonyPatch(typeof(CardModel), nameof(CardModel.Description), MethodType.Getter)]
-internal static class DarknessDescriptionPatch
-{
-    private static void Postfix(CardModel __instance, ref LocString __result)
-    {
-        if (__instance is not Darkness darkness || darkness.CurrentUpgradeLevel <= 1)
-            return;
-
-        __result = new LocString("cards", "PLANET_DARKNESS.description");
-        var variables = new DynamicVarSet([new DynamicVar("TriggerCount", DarknessPatch.GetTriggerCount(darkness))]);
-        variables.AddTo(__result);
     }
 }
