@@ -22,9 +22,10 @@ public class Satellite() : BalatroJokersRelic
 
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
-        if (player != Owner || room == null || !room.RoomType.IsCombatRoom())
+        var planetUsed = PlanetHistory.GetUniquePlanetsUsed(player);
+        if (player != Owner || room == null || !room.RoomType.IsCombatRoom() || planetUsed == 0)
             return false;
-        rewards.Add(new GoldReward(DynamicVars.Gold.IntValue*PlanetHistory.GetUniquePlanetsUsed(player), player));
+        rewards.Add(new GoldReward(DynamicVars.Gold.IntValue*planetUsed, player));
         return true;
     }
 
