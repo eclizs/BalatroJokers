@@ -31,6 +31,16 @@ internal static class PlanetUpgradePatch
         }
     }
 
+    internal static void UpgradeToLevel(CardModel card, int level, CardPreviewStyle style = CardPreviewStyle.GridLayout)
+    {
+        while (card.CurrentUpgradeLevel < level)
+        {
+            int previousLevel = card.CurrentUpgradeLevel;
+            UpgradeWithPlanet(card, style);
+            if (card.CurrentUpgradeLevel <= previousLevel) break;
+        }
+    }
+
     private static int GetEligibilityLimit(CardModel card)
     {
         int normalLimit = card.MaxUpgradeLevel;

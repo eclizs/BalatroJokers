@@ -48,13 +48,7 @@ internal static class CreatedCardUpgradePatch
     {
         if (replacement == null) return;
 
-        int level = creator.CurrentUpgradeLevel;
-        while (replacement.CurrentUpgradeLevel < level)
-        {
-            int before = replacement.CurrentUpgradeLevel;
-            PlanetUpgradePatch.UpgradeWithPlanet(replacement, style);
-            if (replacement.CurrentUpgradeLevel <= before) break;
-        }
+        PlanetUpgradePatch.UpgradeToLevel(replacement, creator.CurrentUpgradeLevel, style);
     }
 
     private static void UpgradeReplacements(IEnumerable<CardModel> cards, CardPreviewStyle style, CardModel creator)
