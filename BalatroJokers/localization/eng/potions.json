@@ -78,5 +78,10 @@
   "BALATROJOKERS-NEPTUNE.description": "Permanently [gold]Upgrade[/gold] a random Attack, Skill, and Power in your [gold]Deck[/gold] twice.",
   "BALATROJOKERS-NEPTUNE.title": "Neptune",
   "BALATROJOKERS-PLANET_X.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type in your [gold]Deck[/gold].",
-  "BALATROJOKERS-PLANET_X.title": "PlanetX"
+  "BALATROJOKERS-PLANET_X.title": "PlanetX",
+  "BALATROJOKERS-CERES.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type and {Cards2:plural:a random card|[blue]{}[/blue] random cards} of a different type all of the same rarity in your [gold]Deck[/gold].",
+  "BALATROJOKERS-CERES.title": "Ceres",
+  "BALATROJOKERS-ERIS.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same rarity in your [gold]Deck[/gold].",
+  "BALATROJOKERS-ERIS.title": "Eris"
+  
 }
