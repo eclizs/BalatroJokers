@@ -72,5 +72,7 @@
   "BALATROJOKERS-JUPITER.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same rarity in your [gold]Deck[/gold].",
   "BALATROJOKERS-JUPITER.title": "Jupiter",
   "BALATROJOKERS-EARTH.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type and {Cards2:plural:a random card|[blue]{}[/blue] random cards} of a different type in your [gold]Deck[/gold].",
-  "BALATROJOKERS-EARTH.title": "Earth"
+  "BALATROJOKERS-EARTH.title": "Earth",
+  "BALATROJOKERS-MARS.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type in your [gold]Deck[/gold].",
+  "BALATROJOKERS-MARS.title": "Mars"
 }
