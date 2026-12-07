@@ -86,5 +86,8 @@
   "BALATROJOKERS-POLYCHROME_JIMBO.title": "Polychrome Jimbo",
   "BALATROJOKERS-HALLUCINATION.description": "[blue]{Numerator}[/blue] in [blue]{Denominator}[/blue] chance to create a [color=#C093F8]Tarot[/color] card when you enter a Treasure Room.",
   "BALATROJOKERS-HALLUCINATION.flavor": "",
-  "BALATROJOKERS-HALLUCINATION.title": "Hallucination"
+  "BALATROJOKERS-HALLUCINATION.title": "Hallucination",
+  "BALATROJOKERS-SATELLITE.description": "At the end of combat, earn [blue]{Gold}[/blue] [gold]Gold[/gold] for every unique [color=#96E3FC]Planet[/color] card used this run.",
+  "BALATROJOKERS-SATELLITE.flavor": "",
+  "BALATROJOKERS-SATELLITE.title": "Satellite"
 }
