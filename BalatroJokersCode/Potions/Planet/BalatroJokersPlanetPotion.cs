@@ -33,6 +33,22 @@ public abstract class BalatroJokersPlanetPotion : BalatroJokersPotion
         var cards = player.RunState.Rng.Niche.NextItem(groups);
         return cards.StableShuffle(player.PlayerRng.NonCombatGeneration).Take(count).ToList();
     }
+    protected static IEnumerable<CardModel>? GetRandomCardsOfSameRarity(Player? player, int count)
+    {
+        if (player == null) return null;
+
+        var groups = PileType.Deck.GetPile(player).Cards
+            .Where(card => card.MaxUpgradeLevel > 0)
+            .GroupBy(card => card.Rarity)
+            .Select(group => group.ToList())
+            .Where(group => group.Count >= count)
+            .ToList();
+
+        if (groups.Count == 0) return null;
+
+        var cards = player.RunState.Rng.Niche.NextItem(groups);
+        return cards.StableShuffle(player.PlayerRng.NonCombatGeneration).Take(count).ToList();
+    }
 
     protected override Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
