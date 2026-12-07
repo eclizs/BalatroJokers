@@ -1,6 +1,7 @@
 using BalatroJokers.BalatroJokersCode.Potions;
 using BalatroJokers.BalatroJokersCode.Powers;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -48,14 +49,19 @@ public class Constellation() : BalatroJokersRelic
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BalatroJokersHoverTips.Planet)];
 
-    public override Task AfterPotionUsed(PotionModel potion, Creature? target)
+    public override async Task AfterPotionUsed(PotionModel potion, Creature? target)
     {
-        if (potion is not BalatroJokersPlanetPotion) return Task.CompletedTask;
+        if (potion is not BalatroJokersPlanetPotion || target?.Player != Owner) return;
         
         PowerAmount += DynamicVars["AdditionalPercentage"].IntValue;
         
+        if (CombatManager.Instance.IsInProgress)
+        {
+            ConstellationPower? constellationPower = await PowerCmd.Apply<ConstellationPower>(new ThrowingPlayerChoiceContext(),
+                this.Owner.Creature, (Decimal)this.DynamicVars["AdditionalPercentage"].IntValue, this.Owner.Creature, null);
+        }
+
         Flash();
-        return Task.CompletedTask;
     }
 
     public override async Task AfterRoomEntered(AbstractRoom room)
