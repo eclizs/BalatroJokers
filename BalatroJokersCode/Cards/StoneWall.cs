@@ -11,20 +11,17 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace BalatroJokers.BalatroJokersCode.Cards;
 
 [Pool(typeof(TokenCardPool))]
-public class StoneWall() : BalatroJokersCard(-1,
+public class StoneWall() : BalatroJokersCard(0,
     CardType.Skill, CardRarity.Token,
     TargetType.None)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [ new BlockVar(7M, ValueProp.Move)];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Unplayable];
-
-    public override Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+    public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        if (card != this) return Task.CompletedTask;
+        if (card != this) return;
         
-        CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
-        return Task.CompletedTask;
+        Decimal num = await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
     }
 
     protected override async Task OnPlay(
