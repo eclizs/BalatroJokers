@@ -58,6 +58,11 @@ public class TheFool() : BalatroJokersTarotPotion
         return Task.CompletedTask;
     }
 
+    public override Task AfterPotionProcured(PotionModel potion)
+    {
+        return potion != this ? Task.CompletedTask : SetupDynamicVar(TarotHistory.LastUsed[Owner]);
+    }
+
     public override Task AfterPotionUsed(PotionModel potion, Creature? target) => SetupDynamicVar(TarotHistory.LastUsed[Owner]);
 
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
