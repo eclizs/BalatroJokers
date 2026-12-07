@@ -36,8 +36,6 @@ public class Hallucination() : BalatroJokersRelic, IChance, IPotionHandler
         HoverTipFactory.Static(BalatroJokersHoverTips.Joker)
     ];
 
-    public override Task AfterPotionUsed(PotionModel potion, Creature? target) => this.UpdatePotionHistory(potion, Owner);
-
     public override async Task AfterRoomEntered(AbstractRoom room)
     {
         if (room is not TreasureRoom) return;

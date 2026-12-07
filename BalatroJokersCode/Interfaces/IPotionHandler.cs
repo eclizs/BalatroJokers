@@ -14,22 +14,6 @@ public interface IPotionHandler
 
 public static class TarotMethods
 {
-    public static Task UpdatePotionHistory(this IPotionHandler _, PotionModel potion, Player player)
-    {
-        if (player is null || potion.Owner != player || potion is TheFool) return Task.CompletedTask;
-
-        bool valid =
-            ModelDb.PotionPool<BalatroJokersTarotPotionPool>()
-                .AllPotions.Contains(potion.CanonicalInstance)
-            || ModelDb.PotionPool<BalatroJokersPlanetPotionPool>()
-                .AllPotions.Contains(potion.CanonicalInstance);
-
-        if (valid)
-            TarotHistory.LastUsed[player] = potion.CanonicalInstance.Id;
-
-        return Task.CompletedTask;
-    }
-
     public static async Task<PotionProcureResult> CreateTarot(this IPotionHandler _, Player player)
     {
         var tarots = ModelDb.PotionPool<BalatroJokersTarotPotionPool>().AllPotions.ToList();

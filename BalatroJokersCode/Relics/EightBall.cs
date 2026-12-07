@@ -85,8 +85,6 @@ public class EightBall : BalatroJokersRelic, IChance, IPotionHandler
         InvokeDisplayAmountChanged();
     }
 
-    public override Task AfterPotionUsed(PotionModel potion, Creature? target) => this.UpdatePotionHistory(potion, Owner);
-
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (cardPlay.Card.Owner != Owner || !CombatManager.Instance.IsInProgress)
