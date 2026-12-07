@@ -101,7 +101,7 @@ internal static class PlanetUpgradeTitlePatch
     }
 }
 
-[HarmonyPatch(typeof(CardModel), nameof(CardModel.FromSerializable))]
+[HarmonyPatch]
 internal static class PlanetUpgradeReplayPatch
 {
     internal static readonly MethodInfo UpgradeMethod =
@@ -115,6 +115,12 @@ internal static class PlanetUpgradeReplayPatch
     private static CardModel? _restoringCard;
 
     internal static CardModel? RestoringCard => _restoringCard;
+
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        yield return AccessTools.Method(typeof(CardModel), nameof(CardModel.FromSerializable));
+        yield return AccessTools.Method(typeof(CardModel), "DowngradeInternal", [typeof(int)]);
+    }
 
     private static Action<CardModel, bool> CreateUpgradeInvoker()
     {
