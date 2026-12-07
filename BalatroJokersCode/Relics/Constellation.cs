@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
@@ -45,6 +46,8 @@ public class Constellation() : BalatroJokersRelic
         new DynamicVar("AdditionalPercentage", 5M)
     ];
 
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BalatroJokersHoverTips.Planet)];
+
     public override Task AfterPotionUsed(PotionModel potion, Creature? target)
     {
         if (potion is not BalatroJokersPlanetPotion) return Task.CompletedTask;
@@ -61,6 +64,6 @@ public class Constellation() : BalatroJokersRelic
             return;
         this.Flash();
         ConstellationPower? constellationPower = await PowerCmd.Apply<ConstellationPower>(new ThrowingPlayerChoiceContext(),
-            this.Owner.Creature, (Decimal)this.DynamicVars["MadnessPower"].IntValue, this.Owner.Creature, null);
+            this.Owner.Creature, (Decimal)this.DynamicVars["ConstellationPower"].IntValue, this.Owner.Creature, null);
     }
 }
