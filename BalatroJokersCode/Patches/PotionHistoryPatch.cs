@@ -2,7 +2,6 @@ using BalatroJokers.BalatroJokersCode.Pools;
 using BalatroJokers.BalatroJokersCode.Potions;
 using BalatroJokers.BalatroJokersCode.Potions.Tarot;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 
