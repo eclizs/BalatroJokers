@@ -13,6 +13,7 @@ public class Earth() : BalatroJokersPlanetPotion
     protected override IEnumerable<CardModel>? GetCardsForUpgrade(Player? player)
     {
         var firstGroup = GetRandomCardsOfSameType(player, DynamicVars.Cards.IntValue);
+        if (firstGroup == null) return null;
         var firstList = firstGroup.ToList();
         List<CardModel> secondList;
 
@@ -25,5 +26,6 @@ public class Earth() : BalatroJokersPlanetPotion
         } while (secondList[0].Type == firstList[0].Type && i <= 50);
         
         return (secondList[0].Type == firstList[0].Type) ? null : [.. firstList, .. secondList];
+
     }
 }
