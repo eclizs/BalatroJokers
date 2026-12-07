@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Potions;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
@@ -15,6 +16,23 @@ public abstract class BalatroJokersPlanetPotion : BalatroJokersPotion
     public override TargetType TargetType => TargetType.AnyPlayer;
 
     protected abstract IEnumerable<CardModel>? GetCardsForUpgrade(Player? player);
+
+    protected static IEnumerable<CardModel>? GetRandomCardsOfSameType(Player? player, int count)
+    {
+        if (player == null) return null;
+
+        var groups = PileType.Deck.GetPile(player).Cards
+            .Where(card => card.MaxUpgradeLevel > 0)
+            .GroupBy(card => card.Type)
+            .Select(group => group.ToList())
+            .Where(group => group.Count >= count)
+            .ToList();
+
+        if (groups.Count == 0) return null;
+
+        var cards = player.RunState.Rng.Niche.NextItem(groups);
+        return cards.StableShuffle(player.PlayerRng.NonCombatGeneration).Take(count).ToList();
+    }
 
     protected override Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
