@@ -51,7 +51,7 @@ public class Constellation() : BalatroJokersRelic
 
     public override async Task AfterPotionUsed(PotionModel potion, Creature? target)
     {
-        if (potion is not BalatroJokersPlanetPotion || target?.Player != Owner) return;
+        if (potion is not BalatroJokersPlanetPotion || potion.Owner != Owner) return;
         
         PowerAmount += DynamicVars["AdditionalPercentage"].IntValue;
         
