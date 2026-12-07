@@ -33,7 +33,7 @@ public class HalfJoker() : BalatroJokersRelic
 
     private void RefreshCounter()
     {
-        this.Status = IsNotAboveThreshold ? RelicStatus.Active : RelicStatus.Normal;
+        this.Status = IsNotAboveThreshold && CombatManager.Instance.IsInProgress ? RelicStatus.Active : RelicStatus.Normal;
         this.InvokeDisplayAmountChanged();
     }
 
