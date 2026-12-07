@@ -74,5 +74,9 @@
   "BALATROJOKERS-EARTH.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type and {Cards2:plural:a random card|[blue]{}[/blue] random cards} of a different type in your [gold]Deck[/gold].",
   "BALATROJOKERS-EARTH.title": "Earth",
   "BALATROJOKERS-MARS.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type in your [gold]Deck[/gold].",
-  "BALATROJOKERS-MARS.title": "Mars"
+  "BALATROJOKERS-MARS.title": "Mars",
+  "BALATROJOKERS-NEPTUNE.description": "Permanently [gold]Upgrade[/gold] a random Attack, Skill, and Power in your [gold]Deck[/gold] twice.",
+  "BALATROJOKERS-NEPTUNE.title": "Neptune",
+  "BALATROJOKERS-PLANET_X.description": "Permanently [gold]Upgrade[/gold] {Cards:plural:a random card|[blue]{}[/blue] random cards} of the same type in your [gold]Deck[/gold].",
+  "BALATROJOKERS-PLANET_X.title": "PlanetX"
 }
