@@ -16,7 +16,7 @@ internal static class PotionHistoryPatch
         if (potion is not BalatroJokersPotion || potion is TheFool) return;
 
         var id = potion.CanonicalInstance.Id;
-        PlanetHistory.RecordUse(potion.Owner, id);
+        if (potion is BalatroJokersPlanetPotion) PlanetHistory.RecordUse(potion.Owner, id);
         
         bool valid =
             ModelDb.PotionPool<BalatroJokersTarotPotionPool>()
