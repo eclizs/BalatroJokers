@@ -113,6 +113,11 @@ public class JokerStencil() : BalatroJokersRelic
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw) =>
         await ChangePowerAmount();
 
+    public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
+    {
+        if (card.Pile is { Type: PileType.Hand }) await ChangePowerAmount();
+    }
+
     public override Task AfterCombatVictory(CombatRoom room)
     {
         PowerApplied = false;
