@@ -23,8 +23,8 @@ public class MysticSummit() : BalatroJokersRelic
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new PowerVar<StrengthPower>(2M), 
-        new PowerVar<DexterityPower>(2M)
+        new PowerVar<StrengthPower>(1M), 
+        new PowerVar<DexterityPower>(1M)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
