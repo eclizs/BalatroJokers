@@ -1,6 +1,7 @@
 using BalatroJokers.BalatroJokersCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -100,12 +101,16 @@ public class Madness() : BalatroJokersRelic
         this.Flash();
     }
 
-    public override async Task AfterRoomEntered(AbstractRoom room)
+    public override Task AfterRoomEntered(AbstractRoom room) =>
+        room is CombatRoom ? ApplyCombatPower(Owner.Creature) : Task.CompletedTask;
+
+    public override Task AfterObtained() =>
+        Owner.RunState.CurrentRoom is CombatRoom ? ApplyCombatPower(null) : Task.CompletedTask;
+
+    private Task ApplyCombatPower(Creature? applier)
     {
-        if (room is not CombatRoom)
-            return;
-        this.Flash();
-        MadnessPower? madnessPower = await PowerCmd.Apply<MadnessPower>(new ThrowingPlayerChoiceContext(),
-            this.Owner.Creature, (Decimal)this.DynamicVars["MadnessPower"].IntValue, this.Owner.Creature, null);
+        Flash();
+        return PowerCmd.Apply<MadnessPower>(new ThrowingPlayerChoiceContext(),
+            Owner.Creature, DynamicVars["MadnessPower"].BaseValue, applier, null);
     }
 }

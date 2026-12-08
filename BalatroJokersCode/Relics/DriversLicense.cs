@@ -87,6 +87,8 @@ public class DriversLicense() : BalatroJokersRelic
         else await this.RemovePowers();
     }
 
+    public override Task AfterObtained() => ChangePowerStatus();
+
     private bool DeckHasEnoughEnchantedCards()
     {
         int count = 0;

@@ -64,12 +64,16 @@ public class Constellation() : BalatroJokersRelic
         Flash();
     }
 
-    public override async Task AfterRoomEntered(AbstractRoom room)
+    public override Task AfterRoomEntered(AbstractRoom room) =>
+        room is CombatRoom ? ApplyCombatPower(Owner.Creature) : Task.CompletedTask;
+
+    public override Task AfterObtained() =>
+        Owner.RunState.CurrentRoom is CombatRoom ? ApplyCombatPower(null) : Task.CompletedTask;
+
+    private Task ApplyCombatPower(Creature? applier)
     {
-        if (room is not CombatRoom)
-            return;
-        this.Flash();
-        ConstellationPower? constellationPower = await PowerCmd.Apply<ConstellationPower>(new ThrowingPlayerChoiceContext(),
-            this.Owner.Creature, (Decimal)this.DynamicVars["ConstellationPower"].IntValue, this.Owner.Creature, null);
+        Flash();
+        return PowerCmd.Apply<ConstellationPower>(new ThrowingPlayerChoiceContext(),
+            Owner.Creature, DynamicVars["ConstellationPower"].BaseValue, applier, null);
     }
 }

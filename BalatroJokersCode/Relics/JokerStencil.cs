@@ -1,6 +1,7 @@
 using BalatroJokers.BalatroJokersCode.Powers;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -20,12 +21,16 @@ public class JokerStencil() : BalatroJokersRelic
         new("PercentageDecrease", 5m)
     ];
     
-    public override async Task AfterRoomEntered(AbstractRoom room)
+    public override Task AfterRoomEntered(AbstractRoom room) =>
+        room is CombatRoom ? ApplyCombatPower(Owner.Creature) : Task.CompletedTask;
+
+    public override Task AfterObtained() =>
+        Owner.RunState.CurrentRoom is CombatRoom ? ApplyCombatPower(null) : Task.CompletedTask;
+
+    private Task ApplyCombatPower(Creature? applier)
     {
-        if (room is not CombatRoom)
-            return;
         Flash();
-        JokerStencilPower? jokerStencilPower = await PowerCmd.Apply<JokerStencilPower>(new ThrowingPlayerChoiceContext(),
-            Owner.Creature, 1M, Owner.Creature, null);
+        return PowerCmd.Apply<JokerStencilPower>(new ThrowingPlayerChoiceContext(),
+            Owner.Creature, 1M, applier, null);
     }
 }
