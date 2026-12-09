@@ -98,5 +98,8 @@
   "BALATROJOKERS-CARTOMANCER.title": "Cartomancer",
   "BALATROJOKERS-STUNTMAN.description": "Reduce your Hand size by [blue]{Cards}[/blue]. At the start of combat, gain [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
   "BALATROJOKERS-STUNTMAN.flavor": "",
-  "BALATROJOKERS-STUNTMAN.title": "Stuntman"
+  "BALATROJOKERS-STUNTMAN.title": "Stuntman",
+  "BALATROJOKERS-TO_THE_MOON.description": "At the end of combat, earn [blue]{Gold}[/blue] [gold]Gold[/gold] for every [blue]{GoldThreshold}[/blue] [gold]Gold[/gold] you have.",
+  "BALATROJOKERS-TO_THE_MOON.flavor": "",
+  "BALATROJOKERS-TO_THE_MOON.title": "To The Moon"
 }
