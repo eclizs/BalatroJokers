@@ -93,7 +93,10 @@
   "BALATROJOKERS-CONSTELLATION.description": "Deal [blue]{ConstellationPower}%[/blue] more damage. Whenever you use a [color=#96E3FC]Planet[/color] card, increase the damage by an additional [blue]{AdditionalPercentage}%[/blue].",
   "BALATROJOKERS-CONSTELLATION.flavor": "",
   "BALATROJOKERS-CONSTELLATION.title": "Constellation",
-  "BALATROJOKERS-CARTOMANCER.description": "At the start of Elite combats, create {} random [color=#C093F8]Tarot[/color] card.",
+  "BALATROJOKERS-CARTOMANCER.description": "At the start of Elite combats, create {PotionAmount:plural:a random [color=#C093F8]Tarot[/color] card|[blue]{}[/blue] random [color=#C093F8]Tarot[/color] cards}.",
   "BALATROJOKERS-CARTOMANCER.flavor": "",
-  "BALATROJOKERS-CARTOMANCER.title": "Cartomancer"
+  "BALATROJOKERS-CARTOMANCER.title": "Cartomancer",
+  "BALATROJOKERS-STUNTMAN.description": "Reduce your Hand size by [blue]{Cards}[/blue]. At the start of combat, gain [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
+  "BALATROJOKERS-STUNTMAN.flavor": "",
+  "BALATROJOKERS-STUNTMAN.title": "Stuntman"
 }
