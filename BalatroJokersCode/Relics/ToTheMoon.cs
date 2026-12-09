@@ -13,7 +13,7 @@ namespace BalatroJokers.BalatroJokersCode.Relics;
 public class ToTheMoon() : BalatroJokersRelic
 {
     public override RelicRarity Rarity =>
-        RelicRarity.Uncommon;
+        RelicRarity.Rare;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(2), new DynamicVar("GoldThreshold", 30M)];
 
