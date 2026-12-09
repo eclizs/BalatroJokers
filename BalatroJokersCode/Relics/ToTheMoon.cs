@@ -15,7 +15,7 @@ public class ToTheMoon() : BalatroJokersRelic
     public override RelicRarity Rarity =>
         RelicRarity.Uncommon;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(1), new DynamicVar("GoldThreshold", 25M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(2), new DynamicVar("GoldThreshold", 30M)];
 
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
