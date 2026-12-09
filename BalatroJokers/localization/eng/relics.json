@@ -92,5 +92,8 @@
   "BALATROJOKERS-SATELLITE.title": "Satellite",
   "BALATROJOKERS-CONSTELLATION.description": "Deal [blue]{ConstellationPower}%[/blue] more damage. Whenever you use a [color=#96E3FC]Planet[/color] card, increase the damage by an additional [blue]{AdditionalPercentage}%[/blue].",
   "BALATROJOKERS-CONSTELLATION.flavor": "",
-  "BALATROJOKERS-CONSTELLATION.title": "Constellation"
+  "BALATROJOKERS-CONSTELLATION.title": "Constellation",
+  "BALATROJOKERS-CARTOMANCER.description": "At the start of Elite combats, create {} random [color=#C093F8]Tarot[/color] card.",
+  "BALATROJOKERS-CARTOMANCER.flavor": "",
+  "BALATROJOKERS-CARTOMANCER.title": "Cartomancer"
 }
