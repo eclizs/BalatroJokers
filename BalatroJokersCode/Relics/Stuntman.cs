@@ -43,6 +43,6 @@ public class Stuntman() : BalatroJokersRelic, IMaxHandSizeModifier
 
     public int ModifyMaxHandSize(Player player, int currentMaxHandSize)
     {
-        return currentMaxHandSize - DynamicVars.Cards.IntValue;
+        return Math.Max(0, currentMaxHandSize - DynamicVars.Cards.IntValue);
     }
 }
