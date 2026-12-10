@@ -101,5 +101,8 @@
   "BALATROJOKERS-STUNTMAN.title": "Stuntman",
   "BALATROJOKERS-TO_THE_MOON.description": "At the end of combat, earn [blue]{Gold}[/blue] [gold]Gold[/gold] for every [blue]{GoldThreshold}[/blue] [gold]Gold[/gold] you have.",
   "BALATROJOKERS-TO_THE_MOON.flavor": "",
-  "BALATROJOKERS-TO_THE_MOON.title": "To The Moon"
+  "BALATROJOKERS-TO_THE_MOON.title": "To The Moon",
+  "BALATROJOKERS-DELAYED_GRATIFICATION.description": "At the end of combat, earn [gold]Gold[/gold] equal to the amount of cards in your Discard Pile.",
+  "BALATROJOKERS-DELAYED_GRATIFICATION.flavor": "",
+  "BALATROJOKERS-DELAYED_GRATIFICATION.title": "Delayed Gratification"
 }
